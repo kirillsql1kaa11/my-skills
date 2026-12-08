@@ -36,7 +36,7 @@ async function renderPage() {
   bodyElement.innerHTML = marked.parse(await response.text());
   titleElement.textContent = page.title;
   crumbElement.textContent = slugOf(page.file);
-  document.title = `${page.title} — Kirill / notes`;
+  document.title = `${page.title} — Kirill / docs`;
   setActive(page.file);
 }
 

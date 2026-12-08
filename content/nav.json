@@ -1,7 +1,6 @@
 [
   { "title": "Главная", "file": "index.md" },
   { "title": "Обо мне", "file": "about.md" },
-  { "title": "Заметки", "file": "notes.md" },
   { "title": "Скиллы", "file": "skills.md" },
   { "title": "Установка", "file": "setup.md" }
 ]

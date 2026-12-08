@@ -1,23 +1,25 @@
 Я Кирилл (l1kaa11), Europe. Девиз — *Learning by building*: каждый проект повод освоить что-то новое.
 
-Сейчас развиваю **Harek** — микроядро рабочего пространства, SDK с типизированными контрактами и экосистему плагинов. Рядом живут маленькие утилиты для Windows, веб-эксперименты и инструменты для разработчика.
+Основной фокус сейчас — **веб-разработка**: интерфейсы, промо-страницы и интерактивные штуки. Среди последнего — сайт премии ITD AWARDS 2026, ITD Wrapped и викторина по ИТД. Раньше активно занимался Harek — микроядром и экосистемой плагинов; теперь это скорее архив.
 
 ## Чем занимаюсь
 
-- Веб и UI: интерфейсы, которые приятно использовать.
-- Инженерия: лаунчеры, конвертеры, инструменты разработчика.
+- Веб и UI: интерфейсы, анимации, адаптивная вёрстка.
+- Премии и промо: сайты, которые нужно сделать быстро и заметно.
 - Эксперименты: симуляторы, нейросети, маленькие игры.
+- Инструменты для разработчика и Windows — по настроению.
 
 ## Стек
 
-TypeScript, JavaScript, Python, Rust, C#, Node.js.
+TypeScript, JavaScript, React, Vite, Python, Rust, C#, Node.js.
 
 ## Проекты
 
-- [Harek Core](https://github.com/kirillsql1kaa11/harek-core)
-- [Harek Plugin Forge](https://github.com/kirillsql1kaa11/Harek-Plugin-Forge)
-- [MiniRaycast](https://github.com/kirillsql1kaa11/MiniRaycast)
-- [Git-Secret-Hunter](https://github.com/kirillsql1kaa11/Git-Secret-Hunter)
+- [ITD AWARDS 2026](https://github.com/kirillsql1kaa11/itd-awards-2026)
+- [ITD Wrapped 2026](https://github.com/kirillsql1kaa11/itd-wrapped-2026)
+- [ITD Random](https://github.com/kirillsql1kaa11/itd-random)
+- [Север — лендинг студии](https://github.com/kirillsql1kaa11/sever)
+- [Harek Core](https://github.com/kirillsql1kaa11/harek-core) — архив
 - [Все репозитории](https://github.com/kirillsql1kaa11?tab=repositories)
 
 ## Связь

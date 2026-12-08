@@ -102,14 +102,23 @@ a:hover {
 #nav a {
   display: flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   padding: 8px 10px;
   margin-left: -10px;
   color: var(--muted);
   font-size: 14px;
   border: 0;
-  border-left: 1px solid transparent;
-  transition: color .2s, border-color .2s;
+  transition: color .2s;
+}
+
+#nav a::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background .2s;
 }
 
 #nav a:hover {
@@ -118,7 +127,10 @@ a:hover {
 
 #nav a[aria-current="page"] {
   color: var(--fg);
-  border-left-color: var(--fg);
+}
+
+#nav a[aria-current="page"]::before {
+  background: var(--fg);
 }
 
 .side-foot {
@@ -143,7 +155,22 @@ a:hover {
 }
 
 .page-head {
+  position: relative;
   margin-bottom: 44px;
+}
+
+.page-head::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  right: -8px;
+  width: 148px;
+  height: 96px;
+  background-image: radial-gradient(circle, rgba(237, 237, 237, .14) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom left, #000, transparent 78%);
+  mask-image: linear-gradient(to bottom left, #000, transparent 78%);
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -272,13 +299,6 @@ h1 {
     margin: 0;
     min-height: 44px;
     padding: 8px 0;
-    border-left: 0;
-    border-bottom: 1px solid transparent;
-  }
-
-  #nav a[aria-current="page"] {
-    border-left: 0;
-    border-bottom-color: var(--fg);
   }
 
   .side-foot {
@@ -301,7 +321,8 @@ h1 {
     scroll-behavior: auto;
   }
 
-  #nav a {
+  #nav a,
+  #nav a::before {
     transition: none;
   }
 }
