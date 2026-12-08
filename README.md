@@ -2,6 +2,8 @@
 
 26 скиллов для AI-агентов: [opencode](https://opencode.ai) и [Google Antigravity](https://antigravity.google).
 
+Сайт: https://kirillsql1kaa11.github.io/my-skills/ — заметки и витрина скиллов. Страницы лежат в `content/*.md`, оглавление — в `content/nav.json`. Чтобы добавить раздел, создай файл и добавь строку в `nav.json`.
+
 14 скиллов работают в opencode, 12 — в Antigravity. Каждый лежит отдельным каталогом: сам навык, README с описанием и командой установки.
 
 ![skills](https://img.shields.io/badge/skills-26-2ea44f)
