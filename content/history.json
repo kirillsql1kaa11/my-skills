@@ -1,0 +1,42 @@
+[
+  {
+    "hash": "5bd706d4aba34ac8df4513fd4b8ed3dd4684c622",
+    "date": "2026-10-18",
+    "title": "feat: добавить пять скиллов для opencode",
+    "ids": [
+      "context-frugal",
+      "form-ux",
+      "no-secrets",
+      "token-thrift",
+      "windows-sanity"
+    ]
+  },
+  {
+    "hash": "9bfe85a59aca32b0f8ebb39700ec74551f133b94",
+    "date": "2026-10-17",
+    "title": "feat: добавить коллекцию скиллов для opencode и Antigravity",
+    "ids": [
+      "chrome-extension-mv3",
+      "clean-documentation-readme",
+      "cleanup-temp",
+      "code-review-agent",
+      "dead-code-cleaner",
+      "dom-mutation-watcher",
+      "frontend-design",
+      "git-russian-commit",
+      "mit-license-compliance",
+      "no-comments",
+      "perf-check",
+      "plain-talk",
+      "project-brief",
+      "regex-automata-scanner",
+      "responsive-basics",
+      "reverse-api-scraper",
+      "ru-commits",
+      "rust-memory-profiling",
+      "sqlite-dapper-csharp",
+      "tradeoff-say",
+      "ui-ux-pro-max"
+    ]
+  }
+]

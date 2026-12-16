@@ -1,34 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="Скиллы, проекты и короткие инструкции Кирилла.">
-  <title>Kirill / docs</title>
-  <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#content">Перейти к содержимому</a>
-  <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="#/index">kirill<span>/docs</span></a>
-      <p class="brand-note">learning by building</p>
-      <nav id="nav" aria-label="Разделы"></nav>
-      <div class="side-foot">
-        <a href="https://github.com/kirillsql1kaa11" rel="noopener">GitHub ↗</a>
-        <span>обновляется вручную</span>
-      </div>
-    </aside>
-    <main id="content" class="main" tabindex="-1">
-      <header class="page-head">
-        <p class="eyebrow">docs / <span id="crumb">index</span></p>
-        <h1 id="page-title">Загрузка…</h1>
-      </header>
-      <article id="page-body" class="prose"></article>
-    </main>
-  </div>
-  <script src="assets/marked.min.js"></script>
-  <script src="assets/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Кирилл — проекты и библиотека скиллов для opencode, Antigravity и Codex. Примеры и установка."
+    />
+    <title>Kirill / docs</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти к содержимому</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#/index">kirill<span>/docs</span></a>
+        <p class="brand-note">learning by building</p>
+        <button id="find" data-action="find"></button>
+        <nav id="nav"></nav>
+        <div class="side-foot">
+          <div class="tools">
+            <button id="theme" data-action="theme"></button
+            ><button id="lang" data-action="lang"></button>
+          </div>
+          <a href="https://github.com/kirillsql1kaa11/my-skills">GitHub ↗ <span id="stars"></span></a>
+          <span id="updated"></span>
+        </div>
+      </aside>
+      <main id="content" class="main" tabindex="-1">
+        <noscript>Включите JavaScript · Enable JavaScript</noscript>
+      </main>
+    </div>
+    <dialog id="palette">
+      <div class="bar"><input id="query" type="search" /><button data-action="close">Esc</button></div>
+      <div id="matches"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="assets/catalog.js"></script>
+    <script src="assets/install.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
 </html>

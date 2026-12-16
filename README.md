@@ -1,25 +1,8 @@
 # my-skills
 
-26 скиллов для AI-агентов: [opencode](https://opencode.ai) и [Google Antigravity](https://antigravity.google).
+[Каталог скиллов](https://kirillsql1kaa11.github.io/my-skills/#/skills) · [Установка](https://kirillsql1kaa11.github.io/my-skills/#/setup) · [История](https://kirillsql1kaa11.github.io/my-skills/#/changes)
 
-Сайт: https://kirillsql1kaa11.github.io/my-skills/ — страница о проектах и витрина скиллов. Страницы лежат в `content/*.md`, оглавление — в `content/nav.json`. Чтобы добавить раздел, создай файл и добавь строку в `nav.json`.
-
-14 скиллов работают в opencode, 12 — в Antigravity. Каждый лежит отдельным каталогом: сам навык, README с описанием и командой установки.
-
-![skills](https://img.shields.io/badge/skills-26-2ea44f)
-![opencode](https://img.shields.io/badge/opencode-14-0b7285)
-![antigravity](https://img.shields.io/badge/antigravity-12-6741d9)
-![license](https://img.shields.io/badge/license-MIT-eab308)
-
-## Структура репозитория
-
-```text
-my-skills/
-└── <имя-скилла>/
-    ├── SKILL.md     # сам навык
-    ├── README.md    # описание, когда применяется, установка
-    └── ...          # вспомогательные файлы (данные, скрипты), если есть
-```
+Навыки для [opencode](https://opencode.ai) и [Google Antigravity](https://antigravity.google). Фильтр Codex показывает экспериментальную подборку по формату SKILL.md. Исполнение в Codex не проверено.
 
 ## Скиллы для opencode
 
@@ -59,34 +42,28 @@ my-skills/
 
 ## Установка
 
-Скиллы каждого инструмента кладутся в свой каталог. Достаточно скопировать папку нужного навыка из клонированного репозитория.
+Выберите платформу, систему и навыки в конструкторе по ссылке выше. Проверьте SKILL.md, скопируйте команду и запустите в PowerShell либо в оболочке Linux или macOS. Нужен Git. Копия репозитория остаётся во временной папке. Уже установленные каталоги пропускаются.
 
-### opencode
+## Сайт
 
-```powershell
-git clone https://github.com/kirillsql1kaa11/my-skills.git
-Copy-Item -Recurse my-skills\cleanup-temp "$env:USERPROFILE\.config\opencode\skills\"
+Для сборки нужны Node.js 22+ и Git. Установка npm-пакетов не требуется.
+
+```sh
+node build.mjs
+node test.mjs
 ```
 
-Все 14 скиллов разом:
+Откройте `_site/index.html` в браузере. В GitHub Actions сайт собирается и публикуется при обновлении main. В настройках Pages должен быть указан источник GitHub Actions. Публикуется только папка `_site`. Интерфейс работает на HTML, CSS и JavaScript без фреймворков.
 
-```powershell
-Get-ChildItem my-skills -Directory | Where-Object { Test-Path "$($_.FullName)\SKILL.md" } | Where-Object { $_.Name -in @("cleanup-temp","context-frugal","form-ux","no-comments","no-secrets","perf-check","plain-talk","project-brief","responsive-basics","ru-commits","token-thrift","tradeoff-say","ui-ux-pro-max","windows-sanity") } | Copy-Item -Destination "$env:USERPROFILE\.config\opencode\skills\" -Recurse -Force
-```
+## Как добавить навык
 
-### Google Antigravity
+Создайте папку с именем в kebab-case. Добавьте SKILL.md и README.md. Первый абзац после заголовка README служит описанием. Для платформы используйте строку `**Инструмент:** opencode` или `**Инструмент:** Google Antigravity`.
 
-```powershell
-Copy-Item -Recurse my-skills\chrome-extension-mv3 "$env:USERPROFILE\.gemini\config\skills\"
-```
+Сборка найдёт навык автоматически. Для краткого описания, перевода и примеров добавьте строку в `content/examples.txt` в формате
 
-Все 12 скиллов разом:
+`id|категория|описание EN|до RU|после RU|до EN|после EN|описание RU`
 
-```powershell
-Get-ChildItem my-skills -Directory | Where-Object { Test-Path "$($_.FullName)\SKILL.md" } | Where-Object { $_.Name -in @("chrome-extension-mv3","clean-documentation-readme","code-review-agent","dead-code-cleaner","dom-mutation-watcher","frontend-design","git-russian-commit","mit-license-compliance","regex-automata-scanner","reverse-api-scraper","rust-memory-profiling","sqlite-dapper-csharp") } | Copy-Item -Destination "$env:USERPROFILE\.gemini\config\skills\" -Recurse -Force
-```
-
-Инструменты сами обнаруживают скиллы при следующем запуске: у каждого навыка из `SKILL.md` читаются имя и описание, а полный текст подгружается только при необходимости.
+Категории задаёт объект categories в assets/app.js. Без строки используется первый абзац README и категория tools. Даты и изменения берутся из истории Git. Для ZIP без .git используется снимок content/history.json. Каталог для внешних интеграций доступен в skills.json. В браузере та же информация загружается из assets/catalog.js, чтобы сайт можно было открыть с диска.
 
 ## Обновление
 

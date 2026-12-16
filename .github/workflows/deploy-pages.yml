@@ -19,10 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Подготовил файлы сайта
-        run: |
-          mkdir -p _site
-          cp -r index.html assets content _site/
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs
+      - run: node test.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
