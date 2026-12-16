@@ -678,6 +678,31 @@ option {
 .project span {
   margin-right: auto;
 }
+.game-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 32px;
+  font-size: 15px;
+}
+.game-link small {
+  margin-right: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.game-link + h2 {
+  margin-top: 20px;
+}
+.furniture-sim {
+  background: #101318;
+  color: #efc99c;
+}
+.furniture-sim i {
+  transform: rotate(-12deg);
+  right: 12%;
+}
 .preview {
   width: 100%;
   font-size: 14px;

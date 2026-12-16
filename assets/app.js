@@ -46,7 +46,11 @@ const pages = {
   setup: ['Установка', 'Install'],
   changes: ['Обновления', 'Changelog'],
 }
+const gameUrl = 'https://kirillsql1kaa11.github.io/furniture-sim/'
+const gameTitle = () => t('Мебельный цех', 'Furniture Sim')
+const playLink = () => `<a href="${gameUrl}">${t('Играть в браузере', 'Play in browser')} ↗</a>`
 const projects = [
+  ['Мебельный цех', 'furniture-sim', 'Экономический симулятор', 'Production simulator', gameUrl],
   ['ITD AWARDS 2026', 'itd-awards-2026', 'Сайт премии', 'Awards website'],
   [
     'ITD Wrapped 2026',
@@ -162,6 +166,7 @@ function home() {
   return `<p class="lead">${t('Изучаю веб-разработку, проектирую интерфейсы и создаю инструменты для AI-агентов.', 'I study web development, design interfaces and build tools for AI agents.')}</p>
   <div class="stats">${link('skills', '<b>' + skills.length + '</b> ' + t('скиллов', 'skills'))}${link('setup', '<b>' + agents.length + '</b> ' + t('платформы', 'platforms'))}${link('about', '<b>' + projects.length + '</b> ' + t('проектов', 'projects'))}</div>
   <div class="actions">${link('skills', t('Смотреть скиллы', 'Browse skills') + ' →', 'primary')}<a href="${repo}">GitHub ↗</a></div>
+  <div class="game-link"><div><small>${t('Игра', 'Game')}</small> <strong>${gameTitle()}</strong></div>${playLink()}</div>
   <h2>${t('С чего начать', 'Start here')}</h2>
   ${['context-frugal', 'project-brief', 'perf-check']
     .map(byId)
@@ -188,7 +193,8 @@ function about() {
         ru,
         en,
         url,
-      ]) => `<div class="project"><a href="${github + id}">${name} ↗</a><span>${t(ru, en)}</span>
+      ]) => `<div class="project"><a href="${github + id}">${id === 'furniture-sim' ? gameTitle() : name} ↗</a><span>${t(ru, en)}</span>
+    ${url === gameUrl ? playLink() : ''}
     ${button('preview', t('Превью', 'Preview'), id, 'aria-expanded="false"')}
     <div class="preview" hidden></div></div>`,
     )
@@ -202,6 +208,7 @@ function preview(btn, show) {
   const [name, id, ru, en, url] = projects.find((p) => p[1] === btn.dataset.value)
   if (show && !box.children.length) {
     const covers = {
+      'furniture-sim': ['▥', gameTitle(), t('Сырьё → Цех → Продажа', 'Materials → Workshop → Sales')],
       'itd-awards-2026': ['✳', 'ITD AWARDS', '2 0 2 6'],
       'itd-wrapped-2026': ['✧', t('Твой год в ИТД', 'Your year on ITD'), 'WRAPPED / 2026'],
       'itd-random': [
